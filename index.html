@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="rating" content="adult" />
+  <title>Platform 18+ | Tam Tek Dosya Uygulama</title>
+  <style>
+    :root {
+      --bg-main: #0d0f14;
+      --bg-card: #161a23;
+      --bg-elevated: #1e2430;
+      --border-color: #262c3a;
+      --text-primary: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Genel Modal ve Katmanlar */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 11, 16, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 1.85rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .badge-18 {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .modal-box h1, .modal-box h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .inline-link {
+      color: var(--text-primary);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Butonlar */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.15rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #232936;
+      color: var(--text-muted);
+    }
+
+    .btn-secondary:hover {
+      background: #2d3545;
+      color: var(--text-primary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.5rem 0.95rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-elevated);
+    }
+
+    /* Form Elemanları */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-main);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .auth-tab {
+      padding: 0.55rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+      text-align: left;
+    }
+
+    .form-msg {
+      font-size: 0.85rem;
+      margin-bottom: 0.9rem;
+      min-height: 1.2rem;
+    }
+
+    .form-msg.error {
+      color: #fb7185;
+    }
+
+    .form-msg.success {
+      color: var(--success);
+    }
+
+    /* Üst Menü */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.95rem 5%;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    .user-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    /* Ana Alan */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 5%;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--bg-card), #1b202c);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.85rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 0.6rem;
+      max-width: 520px;
+    }
+
+    /* Kategori Filtreleri */
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* İçerik Kartları */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #3a4256;
+    }
+
+    .card-thumb {
+      height: 165px;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      position: relative;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(13, 15, 20, 0.88);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card-lock {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-body h4 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Detay Modalı */
+    .detail-preview {
+      height: 220px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .detail-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Yasal Metin Kutusu */
+    .legal-content {
+      text-align: left;
+      max-height: 55vh;
+      overflow-y: auto;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+      padding-right: 0.5rem;
+    }
+
+    .legal-content h3 {
+      color: var(--text-primary);
+      font-size: 1rem;
+      margin: 0.9rem 0 0.35rem;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 3.5rem;
+      padding: 2rem 5%;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .modal-box {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. YAŞ DOĞRULAMA EKRANI -->
+  <div id="age-gate" class="overlay" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <div class="modal-box">
+      <div class="badge-18">18+</div>
+      <h1 id="age-title">Yaş Doğrulama Gerekli</h1>
+      <p>
+        Bu platform yalnızca 18 yaş ve üzeri yetişkinlere yönelik içerikler barındırır.
+        Devam ederek en az 18 yaşında olduğunuzu,
+        <button type="button" class="inline-link" onclick="openLegal('terms')">Kullanım Şartları</button> ve
+        <button type="button" class="inline-link" onclick="openLegal('privacy')">Gizlilik Politikası</button>
+        metinlerini kabul ettiğinizi onaylarsınız.
+      </p>
+      <div class="btn-group">
+        <button id="btn-confirm" class="btn btn-primary">18 Yaşından Büyüğüm, Giriş Yap</button>
+        <button id="btn-exit" class="btn btn-secondary">18 Yaşından Küçüğüm, Çık</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. GİRİŞ & KAYIT MODALI -->
+  <div id="auth-modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeAuthModal()">&times;</button>
+      <div class="badge-18">ÜYE ALANI</div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Giriş Yap</button>
+        <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Kayıt Ol</button>
+      </div>
+
+      <div id="auth-msg" class="form-msg"></div>
+
+      <!-- Giriş Formu -->
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">E-posta veya Kullanıcı Adı</label>
+          <input type="text" id="login-email" class="form-input" placeholder="ornek@mail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Şifre</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Giriş Yap</button>
+      </form>
+
+      <!-- Kayıt Formu -->
+      <form id="register-form" class="hidden">
+        <div class="form-group">
+          <label for="reg-username">Kullanıcı Adı</label>
+          <input type="text" id="reg-username" class="form-input" placeholder="kullanici18" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">E-posta Adresi</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="ornek@mail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-dob">Doğum Tarihi (18+ Kontrolü)</label>
+          <input type="date" id="reg-dob" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">Şifre (En az 6 karakter)</label>
+          <input type="password" id="reg-pass" class="form-input" minlength="6" placeholder="••••••••" required />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="reg-agree" required />
+          <span>18 yaşından büyük olduğumu ve kullanım şartlarını kabul ediyorum.</span>
+        </label>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Hesap Oluştur</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. İÇERİK DETAY MODALI -->
+  <div id="detail-modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 560px; text-align: left;">
+      <button type="button" class="modal-close" onclick="closeDetailModal()">&times;</button>
+      <div class="detail-preview" id="detail-thumb">Medya Önizleme Alanı</div>
+      <div class="detail-meta">
+        <span id="detail-category">Kategori</span>
+        <span id="detail-access">Erişim Durumu</span>
+      </div>
+      <h2 id="detail-title">İçerik Başlığı</h2>
+      <p id="detail-desc">İçerik açıklaması burada görünür.</p>
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" onclick="openLegal('dmca'); closeDetailModal();">İhlal Bildir</button>
+        <button type="button" class="btn btn-primary" onclick="closeDetailModal()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. YASAL METİNLER MODALI -->
+  <div id="legal-modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 560px;">
+      <button type="button" class="modal-close" onclick="closeLegal()">&times;</button>
+      <h2 id="legal-title">Yasal Bilgilendirme</h2>
+      <div id="legal-body" class="legal-content"></div>
+      <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeLegal()">Kapat</button>
+    </div>
+  </div>
+
+  <!-- 5. ANA UYGULAMA İSKELETİ -->
+  <div id="app-content" class="hidden">
+    <header class="navbar">
+      <div class="logo">PLATFORM<span>18+</span></div>
+      <nav class="nav-links">
+        <a href="#kesfet">Keşfet</a>
+        <a href="#kategoriler">Kategoriler</a>
+        <a href="#bildirim" onclick="openLegal('dmca'); return false;">İçerik Bildir</a>
+      </nav>
+      <div class="nav-actions" id="nav-auth-area">
+        <!-- JS ile dinamik dolacak -->
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="kesfet" class="hero">
+        <h2>Hoş Geldiniz</h2>
+        <p>Üyelere özel içerikleri görüntülemek için giriş yapabilir, kategori ve arama filtreleriyle içeriklere göz atabilirsiniz.</p>
+        <div class="search-bar">
+          <input type="text" id="search-input" class="form-input" placeholder="Başlık veya açıklama ara..." />
+        </div>
+      </section>
+
+      <section id="kategoriler">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Tümü</button>
+          <button class="filter-btn" data-filter="kategori-1">Kategori 1</button>
+          <button class="filter-btn" data-filter="kategori-2">Kategori 2</button>
+          <button class="filter-btn" data-filter="kategori-3">Kategori 3</button>
+          <button class="filter-btn" data-filter="members">Sadece Üyeler</button>
+        </div>
+
+        <div class="card-grid" id="card-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Platform Adı. Yalnızca 18 yaş ve üzeri kullanıcılar içindir.</p>
+      <div class="footer-links">
+        <button type="button" class="inline-link" onclick="openLegal('terms')">Kullanım Şartları</button>
+        <button type="button" class="inline-link" onclick="openLegal('privacy')">Gizlilik Politikası</button>
+        <button type="button" class="inline-link" onclick="openLegal('dmca')">DMCA / İhlal Bildirimi</button>
+        <button type="button" class="inline-link" onclick="resetVerification()">Yaş Onayını Sıfırla</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const AGE_KEY = "age_verified_full_v1";
+    const USERS_KEY = "platform_users_v1";
+    const SESSION_KEY = "platform_session_v1";
+    const EXPIRY_DAYS = 7;
+
+    // Örnek İçerik Verileri
+    const sampleItems = [
+      {
+        id: 1,
+        title: "Örnek İçerik #1",
+        category: "kategori-1",
+        categoryLabel: "Kategori 1",
+        membersOnly: false,
+        desc: "Herkese açık (18+ onaylı) örnek içerik açıklaması ve detay metni."
+      },
+      {
+        id: 2,
+        title: "Özel Üye İçeriği #2",
+        category: "kategori-2",
+        categoryLabel: "Kategori 2",
+        membersOnly: true,
+        desc: "Bu içerik yalnızca giriş yapmış kayıtlı üyeler tarafından görüntülenebilir."
+      },
+      {
+        id: 3,
+        title: "Örnek İçerik #3",
+        category: "kategori-3",
+        categoryLabel: "Kategori 3",
+        membersOnly: false,
+        desc: "Kategori 3 altında yer alan standart içerik kartı örneği."
+      },
+      {
+        id: 4,
+        title: "Özel Üye İçeriği #4",
+        category: "kategori-1",
+        categoryLabel: "Kategori 1",
+        membersOnly: true,
+        desc: "Kayıtlı kullanıcı oturumu gerektiren örnek medya/makale detayı."
+      }
+    ];
+
+    const legalTexts = {
+      terms: {
+        title: "Kullanım Şartları (18+)",
+        html: `
+          <h3>1. Yaş Sınırı</h3>
+          <p>Bu platforma erişim yalnızca 18 yaşını doldurmuş bireyler için geçerlidir.</p>
+          <h3>2. Yasaklı İçerikler</h3>
+          <p>Rızaya dayalı olmayan içerikler, yasa dışı materyaller ve telif hakkı ihlalleri kesinlikle yasaktır.</p>
+          <h3>3. Hesap Güvenliği</h3>
+          <p>Kullanıcılar hesap bilgilerinin gizliliğinden ve yerel yasalara uyumdan sorumludur.</p>
+        `
+      },
+      privacy: {
+        title: "Gizlilik ve Çerez Politikası",
+        html: `
+          <h3>1. Yerel Depolama (LocalStorage)</h3>
+          <p>Yaş doğrulama durumu ve demo oturum bilgileri tarayıcınızda yerel olarak saklanır.</p>
+          <h3>2. Veri Koruma</h3>
+          <p>Gerçek yayında şifreler sunucu tarafında güçlü algoritmalarla (bcrypt/argon2) şifrelenmelidir.</p>
+        `
+      },
+      dmca: {
+        title: "İçerik Kaldırma ve DMCA Bildirimi",
+        html: `
+          <h3>1. İhlal Bildirimi</h3>
+          <p>Telif hakkı veya rıza ihlali içeren materyaller için ilgili içeriğin bağlantısıyla kaldırma talebi oluşturabilirsiniz.</p>
+          <h3>2. İnceleme Süreci</h3>
+          <p>Geçerli bildirimler incelenerek ilgili içerik yayından kaldırılır.</p>
+        `
+      }
+    };
+
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    // DOM Referansları
+    const ageGate = document.getElementById("age-gate");
+    const appContent = document.getElementById("app-content");
+    const authModal = document.getElementById("auth-modal");
+    const detailModal = document.getElementById("detail-modal");
+    const legalModal = document.getElementById("legal-modal");
+    const navAuthArea = document.getElementById("nav-auth-area");
+    const cardGrid = document.getElementById("card-grid");
+
+    // --- YAŞ DOĞRULAMA ---
+    function isAgeVerified() {
+      const raw = localStorage.getItem(AGE_KEY);
+      if (!raw) return false;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed.verified && parsed.expiresAt > Date.now()) return true;
+        localStorage.removeItem(AGE_KEY);
+        return false;
+      } catch {
+        return false;
+      }
+    }
+
+    function unlockApp() {
+      ageGate.classList.add("hidden");
+      appContent.classList.remove("hidden");
+      renderNavbarAuth();
+      renderCards();
+    }
+
+    function resetVerification() {
+      localStorage.removeItem(AGE_KEY);
+      appContent.classList.add("hidden");
+      ageGate.classList.remove("hidden");
+    }
+
+    document.getElementById("btn-confirm").addEventListener("click", () => {
+      const expiresAt = Date.now() + EXPIRY_DAYS * 24 * 60 * 60 * 1000;
+      localStorage.setItem(AGE_KEY, JSON.stringify({ verified: true, expiresAt }));
+      unlockApp();
+    });
+
+    document.getElementById("btn-exit").addEventListener("click", () => {
+      window.location.href = "https://www.google.com";
+    });
+
+    // --- KULLANICI & OTURUM YÖNETİMİ ---
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY));
+      } catch {
+        return null;
+      }
+    }
+
+    function setCurrentUser(user) {
+      if (user) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+      renderNavbarAuth();
+      renderCards();
+    }
+
+    function renderNavbarAuth() {
+      const user = getCurrentUser();
+      if (user) {
+        navAuthArea.innerHTML = `
+          <div class="user-pill">
+            <span class="user-dot"></span>
+            <span>${escapeHtml(user.username)}</span>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="logoutUser()">Çıkış</button>
+        `;
+      } else {
+        navAuthArea.innerHTML = `
+          <button type="button" class="btn btn-outline" onclick="openAuthModal('login')">Giriş Yap</button>
+          <button type="button" class="btn btn-primary" style="padding: 0.5rem 0.95rem; font-size: 0.85rem;" onclick="openAuthModal('register')">Kayıt Ol</button>
+        `;
+      }
+    }
+
+    function logoutUser() {
+      setCurrentUser(null);
+    }
+
+    function openAuthModal(tab = "login") {
+      switchAuthTab(tab);
+      setAuthMessage("", "");
+      authModal.classList.remove("hidden");
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add("hidden");
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+
+      setAuthMessage("", "");
+      if (tab === "login") {
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+      } else {
+        loginForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+        tabLogin.classList.remove("active");
+        tabRegister.classList.add("active");
+      }
+    }
+
+    function setAuthMessage(text, type) {
+      const msg = document.getElementById("auth-msg");
+      msg.textContent = text;
+      msg.className = "form-msg" + (type ? " " + type : "");
+    }
+
+    // Doğum tarihinden 18 yaş hesaplama
+    function isAtLeast18(dobString) {
+      const dob = new Date(dobString);
+      if (Number.isNaN(dob.getTime())) return false;
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+      return age >= 18;
+    }
+
+    // Kayıt İşlemi
+    document.getElementById("register-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("reg-username").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const dob = document.getElementById("reg-dob").value;
+      const password = document.getElementById("reg-pass").value;
+
+      if (!isAtLeast18(dob)) {
+        setAuthMessage("Kayıt olabilmek için en az 18 yaşında olmalısınız.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some((u) => u.email === email || u.username.toLowerCase() === username.toLowerCase())) {
+        setAuthMessage("Bu e-posta veya kullanıcı adı zaten kayıtlı.", "error");
+        return;
+      }
+
+      const newUser = { username, email, password, dob };
+      users.push(newUser);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+      setCurrentUser({ username: newUser.username, email: newUser.email });
+      setAuthMessage("Hesap oluşturuldu! Yönlendiriliyorsunuz...", "success");
+      setTimeout(() => closeAuthModal(), 600);
+    });
+
+    // Giriş İşlemi
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const identifier = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-pass").value;
+
+      const users = getUsers();
+      const found = users.find(
+        (u) => (u.email === identifier || u.username.toLowerCase() === identifier) && u.password === password
+      );
+
+      if (!found) {
+        setAuthMessage("E-posta/kullanıcı adı veya şifre hatalı.", "error");
+        return;
+      }
+
+      setCurrentUser({ username: found.username, email: found.email });
+      setAuthMessage("Giriş başarılı!", "success");
+      setTimeout(() => closeAuthModal(), 500);
+    });
+
+    // --- İÇERİK KARTLARI & DETAY ---
+    function renderCards() {
+      const user = getCurrentUser();
+      const filtered = sampleItems.filter((item) => {
+        const matchesFilter =
+          currentFilter === "all" ||
+          (currentFilter === "members" && item.membersOnly) ||
+          item.category === currentFilter;
+
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q);
+
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        cardGrid.innerHTML = `<p style="color: var(--text-muted);">Aramanıza uygun içerik bulunamadı.</p>`;
+        return;
+      }
+
+      cardGrid.innerHTML = filtered
+        .map((item) => {
+          const isLocked = item.membersOnly && !user;
+          return `
+            <article class="card" onclick="openItemDetail(${item.id})">
+              <div class="card-thumb">
+                ${item.membersOnly ? `<span class="card-lock">${isLocked ? "Üyelere Özel" : "Açık"}</span>` : ""}
+                <span class="card-tag">${escapeHtml(item.categoryLabel)}</span>
+                <span>${isLocked ? "Görüntülemek için giriş yapın" : "Medya / Görsel Alanı"}</span>
+              </div>
+              <div class="card-body">
+                <h4>${escapeHtml(item.title)}</h4>
+                <p>${escapeHtml(item.desc)}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openItemDetail(id) {
+      const item = sampleItems.find((i) => i.id === id);
+      if (!item) return;
+
+      const user = getCurrentUser();
+      if (item.membersOnly && !user) {
+        openAuthModal("login");
+        setAuthMessage("Bu içeriği görüntülemek için giriş yapmalısınız.", "error");
+        return;
+      }
+
+      document.getElementById("detail-title").textContent = item.title;
+      document.getElementById("detail-category").textContent = item.categoryLabel;
+      document.getElementById("detail-access").textContent = item.membersOnly ? "Üyelere Özel İçerik" : "Genel 18+ İçerik";
+      document.getElementById("detail-desc").textContent = item.desc;
+      document.getElementById("detail-thumb").textContent = item.title + " - Medya Oynatıcı / Görsel Alanı";
+      detailModal.classList.remove("hidden");
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.add("hidden");
+    }
+
+    // --- YASAL MODALLAR ---
+    function openLegal(type) {
+      const doc = legalTexts[type];
+      if (!doc) return;
+      document.getElementById("legal-title").textContent = doc.title;
+      document.getElementById("legal-body").innerHTML = doc.html;
+      legalModal.classList.remove("hidden");
+    }
+
+    function closeLegal() {
+      legalModal.classList.add("hidden");
+    }
+
+    // Filtre ve Arama Dinleyicileri
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderCards();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Başlangıç Kontrolü
+    if (isAgeVerified()) {
+      unlockApp();
+    }
+  </script>
+</body>
+        </html>
